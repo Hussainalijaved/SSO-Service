@@ -49,5 +49,21 @@ namespace SSOService.Application.Services
 
             return result;
         }
+
+        public async Task<List<UserGroupDivisionDto>> GetGroupsAndDivisionsByUserIdAsync(int userId)
+        {
+            var userGroupRecords = await _repository.GetAllAsync();
+
+            var result = userGroupRecords
+                .Where(x => x.UserId == userId)
+                .Select(x => new UserGroupDivisionDto
+                {
+                    GroupId = x.GroupId,
+                    DivisionId = x.DivisionId
+                })
+                .ToList();
+
+            return result;
+        }
     }
 }

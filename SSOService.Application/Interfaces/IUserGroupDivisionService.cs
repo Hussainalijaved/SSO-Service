@@ -11,5 +11,6 @@ namespace SSOService.Application.Interfaces
     public interface IUserGroupDivisionService
     {
         Task<List<UserReadDto>> GetUsersByGroupAndDivisionAsync(int groupId, int divisionId);
+        Task<List<UserGroupDivisionDto>> GetGroupsAndDivisionsByUserIdAsync(int userId);
     }
 }
