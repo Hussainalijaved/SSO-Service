@@ -1,4 +1,4 @@
-SSOService
+SSO-Service
 
 Description
 
